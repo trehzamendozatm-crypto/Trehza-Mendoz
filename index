@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TREHZA MENDOZA</title>
+<style>
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+:root{--ink:#3f2a3a;--a:#b83280;--card:#ffffffe8}
+body{font-family:system-ui,sans-serif;color:var(--ink);min-height:100dvh;display:flex;justify-content:center;background:#e9bfd0}
+#bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(#f8d5f8,#e19fa8) center/cover}
+main{width:100%;max-width:430px;padding:64px 16px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.round{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 2px 8px #0002}
+#menuBtn{position:fixed;top:14px;left:14px;z-index:5}
+#musicBtn{position:fixed;top:14px;right:14px;z-index:5}
+.head{background:var(--card);border-radius:26px;padding:20px 16px;width:100%;display:flex;flex-direction:column;align-items:center}
+.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover}
+h1{font-size:21px;margin-top:14px}
+#bio{font-size:14px;line-height:1.55;margin-top:8px;white-space:pre-line}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.more{color:var(--a);font-weight:600;font-size:13px;margin-top:4px;padding:4px}
+.search{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border-radius:30px;padding:0 14px;margin-top:12px;border:1px solid #0001}
+.search input,.field{flex:1;min-width:0;border:0;outline:0;background:none;padding:12px 0;font-size:16px}
+.socials{display:flex;gap:18px;margin-top:16px}
+.socials a{color:inherit;padding:4px}
+#stories{display:flex;gap:10px;overflow-x:auto;width:100%;margin-top:16px}
+.story{flex:none;width:68px;height:68px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9a825,var(--a))}
+.story>*{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;display:block;pointer-events:none}
+.post{width:100%;margin-top:18px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 3px 12px #0002}
+.cover{position:relative;cursor:pointer}
+.cover>img,.cover>video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.count{position:absolute;top:10px;right:10px;background:#000a;color:#fff;font-size:12px;border-radius:20px;padding:4px 10px}
+.post p{font-size:14px;text-align:start;padding:10px 14px 0;white-space:pre-line}
+.buy{display:block;width:100%;padding:15px;color:#1f1a24;font-weight:700;text-align:center;text-decoration:none}
+.buy[disabled]{opacity:.45;cursor:default}
+.empty{margin-top:28px;background:var(--card);border-radius:18px;padding:16px;font-size:14px}
+footer{margin-top:auto;padding-top:48px}
+footer span{font-style:italic;font-size:14px;color:#1a5cff;text-decoration:underline;background:var(--card);border-radius:8px;padding:3px 8px}
+.sheet{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column}
+.sheet header{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid #0000000d}
+.sheet header b{flex:1}
+.ic{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:none}
+.body{flex:1;overflow-y:auto;padding:14px;width:100%;max-width:600px;margin:auto}
+#drawer{position:fixed;inset:0;z-index:9;background:#0006}
+#drawer nav{background:#fff;width:min(290px,82%);height:100%;padding:24px 12px;display:flex;flex-direction:column;gap:4px}
+#drawer nav>*{display:flex;gap:14px;align-items:center;padding:14px 12px;border-radius:14px;color:inherit;text-decoration:none;text-align:start}
+#drawer nav>*:hover{background:#f7ebf3}
+.opt{display:block;width:100%;text-align:start;padding:16px;border-radius:14px;background:#f7ebf3;margin-bottom:10px}
+.opt.on{background:var(--a);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid button{aspect-ratio:9/16;border-radius:14px;background:center/cover;border:3px solid transparent}
+.grid button.on{border-color:var(--a)}
+details{background:#f7ebf3;border-radius:14px;padding:14px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:10px;font-size:14px;line-height:1.5}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000;border-radius:18px}
+.slides>*{flex:0 0 100%;width:100%;max-height:68dvh;object-fit:contain;scroll-snap-align:center}
+.pos{text-align:center;font-size:13px;margin-top:8px}
+.vol{display:flex;gap:10px;align-items:center;margin-top:10px}
+.vol input{flex:1;accent-color:var(--a)}
+.desc{margin-top:14px;white-space:pre-line;line-height:1.5}
+.primary{display:block;width:100%;background:var(--a);color:#fff;border-radius:30px;padding:14px;font-weight:600;text-align:center;text-decoration:none;margin-top:16px}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{display:flex;gap:8px;max-width:86%;align-items:flex-end}
+.m.me{align-self:flex-end;flex-direction:row-reverse}
+.pp{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#e6c5d9;flex:none;display:grid;place-items:center;font-size:13px}
+.b{background:#f3f1f3;border-radius:16px 16px 16px 5px;padding:9px 12px;font-size:15px;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.me .b{background:var(--a);color:#fff;border-radius:16px 16px 5px 16px}
+.b .who{display:block;font-size:12px;font-weight:600;color:var(--a);margin-bottom:3px}
+.me .b .who{color:#ffd9ee}
+.b time{display:block;font-size:10px;opacity:.6;margin-top:4px}
+.b img,.b video{max-width:100%;max-height:260px;border-radius:10px;display:block}
+.b audio{width:215px;max-width:100%}
+.mention{font-weight:700}
+.lk{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1f1a24;border-radius:20px;padding:5px 10px 5px 5px;text-decoration:none;font-size:13px;margin:2px 0}
+.lk svg{width:24px;height:24px}
+#composer{display:flex;gap:4px;align-items:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#f7f4f6}
+#composer .field{background:#fff;border-radius:26px;padding:11px 14px}
+#rec.on{background:#e11d48;color:#fff}
+#mentions{display:flex;gap:6px;overflow-x:auto;padding:0 10px}
+#mentions button{background:#f7ebf3;border-radius:20px;padding:7px 11px;font-size:13px;flex:none}
+#login{padding:14px}
+#login .b{max-width:92%}
+#login input{width:100%;border:1px solid #0002;border-radius:14px;padding:13px;margin-top:12px;font-size:16px}
+.err{color:#c01040;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<button class="round" id="menuBtn" aria-label="Menu"></button>
+<button class="round" id="musicBtn" aria-label="Musique"></button>
+<audio id="music" loop></audio>
+
+<main>
+  <div class="head">
+    <img class="avatar" id="avatar" alt="Photo de profil">
+    <h1 id="name"></h1>
+    <div id="bio" class="clamp"></div>
+    <button class="more" id="more"></button>
+    <label class="search"><span id="sIcon"></span><input id="q" type="search"></label>
+    <nav class="socials" id="socials"></nav>
+  </div>
+  <div id="stories"></div>
+  <div id="posts" style="width:100%"></div>
+  <p class="empty" id="empty" hidden></p>
+  <footer><span>powered by Trehza Mendoza</span></footer>
+</main>
+
+<div id="drawer" hidden><nav>
+  <button data-go="lang"></button><button data-go="look"></button><button data-go="faq"></button>
+  <a data-go="mail" href="mailto:Trehzamendoza.tm@gmail.com"></a><button data-go="chat"></button>
+</nav></div>
+
+<div class="sheet" id="sheet" hidden>
+  <header><button class="ic" id="back" aria-label="Retour"></button><b id="title"></b></header>
+  <div class="body" id="content"></div>
+</div>
+
+<div class="sheet" id="chat" hidden>
+  <header><button class="ic" id="chatBack" aria-label="Retour"></button><b id="chatTitle"></b></header>
+  <div id="msgs"></div>
+  <div id="login">
+    <div class="b" id="loginText"></div>
+    <input id="tid" inputmode="numeric" placeholder="ID Telegram">
+    <input id="code" inputmode="numeric" placeholder="Code" hidden>
+    <p class="err" id="err"></p>
+    <button class="primary" id="loginBtn"></button>
+  </div>
+  <div id="mentions"></div>
+  <form id="composer" hidden>
+    <label class="ic" id="attach"><input type="file" id="file" accept="image/*,video/*" hidden></label>
+    <input class="field" id="text" autocomplete="off">
+    <button type="button" class="ic" id="rec" aria-label="Vocal"></button>
+    <button class="ic" id="send" aria-label="Envoyer"></button>
+  </form>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+const P = {
+  menu:'M4 6h16M4 12h16M4 18h16', back:'M15 5l-7 7 7 7', search:'M10.5 4a6.5 6.500 0 1 0 0 13a6.5 6.500 0 1 0 0-13M15.500 15.500L20 20',
+  lang:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  look:'M4 4h16v16H4zM4 16l5-5 5 5 3-3 3 3M15.500 8.500h.01',
+  faq:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .9-1 1.700M12 17h.01',
+  mail:'M3 5h18v14H3zM3 7l9 6 9-6',
+  chat:'M4 5h16v11H10l-5 4v-4H4zM8 10.500h.01M12 10.500h.01M16 10.500h.01',
+  play:'M11 5L6 9H3v6h3l5 4zM16 9c2 2 2 4 0 6M19 6c3.500 3.500 3.500 8.500 0 12',
+  mute:'M11 5L6 9H3v6h3l5 4zM16 9l6 6M22 9l-6 6',
+  clip:'M12 5v14M5 12h14', mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5 11a7 7 0 0 0 14 0M12 18v3',
+  send:'M21 3L10 14M21 3l-7 18-4-7-7-4z'
+};
+const icon = k => `<svg class="i" viewBox="0 0 24 24"><path d="${P[k]}"/></svg>`;
+const T = {
+ fr:{lang:'Traduction',look:'Apparence',faq:'FAQ',mail:'Nous contacter',chat:'Communauté',buy:'Acheter',more:'En savoir plus',less:'Réduire',search:'Rechercher...',empty:'Aucune publication pour le moment.',msg:'Message',ask:'Bienvenue ! 1. Ouvrez notre bot Telegram et appuyez sur Démarrer : il vous donne votre ID. 2. Écrivez cet ID ici.',open:'Ouvrir le bot',get:'Recevoir mon code',ok:'Entrer',none:'Gradient',
+  q1:'Comment acheter ?',a1:'Appuyez sur le bouton Acheter de la publication.',q2:'Comment rejoindre la communauté ?',a2:'Menu, Communauté, puis entrez votre ID Telegram et le code reçu.',q3:'Comment vous contacter ?',a3:'Menu, Nous contacter.'},
+ en:{lang:'Language',look:'Appearance',faq:'FAQ',mail:'Contact us',chat:'Community',buy:'Buy',more:'Read more',less:'Show less',search:'Search...',empty:'No posts yet.',msg:'Message',ask:'Welcome! 1. Open our Telegram bot and tap Start: it gives you your ID. 2. Type that ID here.',open:'Open the bot',get:'Get my code',ok:'Enter',none:'Gradient',
+  q1:'How do I buy?',a1:'Tap the Buy button on the post.',q2:'How do I join the community?',a2:'Menu, Community, then enter your Telegram ID and the code you receive.',q3:'How can I contact you?',a3:'Menu, Contact us.'},
+ ar:{lang:'الترجمة',look:'المظهر',faq:'الأسئلة الشائعة',mail:'اتصل بنا',chat:'المجتمع',buy:'شراء',more:'اقرأ المزيد',less:'عرض أقل',search:'بحث...',empty:'لا توجد منشورات بعد.',msg:'رسالة',ask:'مرحبا! 1. افتح بوت تيليغرام واضغط ابدأ: سيعطيك رقمك. 2. اكتب الرقم هنا.',open:'افتح البوت',get:'أرسل لي الرمز',ok:'دخول',none:'تدرج',
+  q1:'كيف أشتري؟',a1:'اضغط زر شراء في المنشور.',q2:'كيف أنضم إلى المجتمع؟',a2:'القائمة، المجتمع، ثم أدخل رقم تيليغرام والرمز.',q3:'كيف أتواصل معكم؟',a3:'القائمة، اتصل بنا.'},
+ es:{lang:'Traducción',look:'Apariencia',faq:'Preguntas',mail:'Contáctanos',chat:'Comunidad',buy:'Comprar',more:'Saber más',less:'Ver menos',search:'Buscar...',empty:'Aún no hay publicaciones.',msg:'Mensaje',ask:'¡Bienvenido! 1. Abre nuestro bot de Telegram y pulsa Iniciar: te da tu ID. 2. Escribe ese ID aquí.',open:'Abrir el bot',get:'Recibir mi código',ok:'Entrar',none:'Degradado',
+  q1:'¿Cómo comprar?',a1:'Pulsa el botón Comprar de la publicación.',q2:'¿Cómo unirme a la comunidad?',a2:'Menú, Comunidad, luego escribe tu ID de Telegram y el código recibido.',q3:'¿Cómo contactarles?',a3:'Menú, Contáctanos.'},
+ it:{lang:'Traduzione',look:'Aspetto',faq:'FAQ',mail:'Contattaci',chat:'Comunità',buy:'Acquista',more:'Scopri di più',less:'Riduci',search:'Cerca...',empty:'Ancora nessuna pubblicazione.',msg:'Messaggio',ask:'Benvenuto! 1. Apri il nostro bot Telegram e premi Avvia: ti dà il tuo ID. 2. Scrivi qui quell’ID.',open:'Apri il bot',get:'Ricevi il codice',ok:'Entra',none:'Sfumatura',
+  q1:'Come acquistare?',a1:'Premi il pulsante Acquista nella pubblicazione.',q2:'Come entrare nella comunità?',a2:'Menu, Comunità, poi inserisci il tuo ID Telegram e il codice ricevuto.',q3:'Come contattarvi?',a3:'Menu, Contattaci.'}
+};
+const NAMES = {en:'English', ar:'العربية', fr:'Français', es:'Español', it:'Italiano'};
+const ls = {get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let lang = T[ls.get('lang')] ? ls.get('lang') : 'fr', t = T[lang];
+let site = {profile:{name:'𝑻𝑹𝑬𝑯𝒁𝑨 𝑴𝑬𝑵𝑫𝑶𝒁𝑨', photo:'img/profil.jpg', bio:''}, posts:[], stories:[], song:null,
+  backgrounds:[1,2,3,4].map(i => ({url:`img/fond${i}.jpg`}))};
+
+const S = [
+ ['TikTok','https://www.tiktok.com/','M13 2h3.500c.3 2.800 2 4.500 5 4.800V10c-1.900 0-3.600-.6-5-1.600v7.100a6.800 6.800 0 1 1-6.800-6.800v3.400a3.400 3.400 0 1 0 3.300 3.400Z'],
+ ['YouTube','https://www.youtube.com/','M6 4.500h12a4.500 4.500 0 0 1 4.500 4.500v6a4.500 4.500 0 0 1-4.500 4.500H6A4.500 4.500 0 0 1 1.500 15V9A4.500 4.500 0 0 1 6 4.500zM10 9v6l5-3Z'],
+ ['Spotify','https://open.spotify.com/','M12 1.500a10.500 10.500 0 1 0 0 21a10.500 10.500 0 1 0 0-21M6.300 8.600c4-1.100 8.200-.8 11.500 1.200M7 12.200c3.200-.8 6.700-.5 9.400 1.100M7.700 15.600c2.500-.6 5.100-.3 7.300 1'],
+ ['X','https://x.com/','M4 3h4.500L20 21h-4.500zM4 21l6.700-7.600M20 3l-6.700 7.600']
+];
+for (const [n,u,d] of S) { const a = el('a'); a.href=u; a.target='_blank'; a.rel='noopener'; a.ariaLabel=n; a.innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`; $('#socials').append(a); }
+
+$('#menuBtn').innerHTML = icon('menu'); $('#sIcon').innerHTML = icon('search');
+$('#back').innerHTML = $('#chatBack').innerHTML = icon('back');
+$('#attach').insertAdjacentHTML('beforeend', icon('clip')); $('#rec').innerHTML = icon('mic'); $('#send').innerHTML = icon('send');
+
+function setBg() {
+  const b = ls.get('bg') ?? site.backgrounds[0]?.url;
+  $('#bg').style.backgroundImage = b && b !== 'none' ? `url("${b}")` : '';
+}
+function applyLang() {
+  t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('#drawer [data-go]').forEach(e => { e.innerHTML = icon(e.dataset.go); e.append(el('span', '', t[e.dataset.go])); });
+  $('#q').placeholder = t.search; $('#text').placeholder = t.msg; $('#empty').textContent = t.empty; $('#chatTitle').textContent = t.chat;
+  bioState(); renderPosts(); loginText();
+}
+function bioState() {
+  const b = $('#bio'), open = !b.classList.contains('clamp');
+  $('#more').textContent = open ? t.less : t.more;
+  $('#more').hidden = !open && b.scrollHeight <= b.clientHeight + 2;
+}
+$('#more').onclick = () => { $('#bio').classList.toggle('clamp'); bioState(); };
+
+function mediaEl(m, mode) {
+  if (m.type === 'video') {
+    const v = el('video'); v.src = m.url; v.playsInline = true; v.loop = true; v.autoplay = true;
+    v.muted = mode !== 'detail' || m.gif; if (mode === 'detail' && !m.gif) v.controls = true;
+    return v;
+  }
+  const i = el('img'); i.src = m.url; i.alt = ''; i.loading = 'lazy'; return i;
+}
+function buyBtn(p, cls) {
+  if (p.link && /^https?:\/\//i.test(p.link)) { const a = el('a', cls, t.buy); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; return a; }
+  const b = el('button', cls, t.buy); b.disabled = true; return b;
+}
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function renderPosts() {
+  const words = norm($('#q').value).split(/\s+/).filter(Boolean);
+  const list = site.posts.filter(p => words.every(w => norm(p.desc).includes(w)));
+  $('#posts').replaceChildren(...list.map(p => {
+    const c = el('article', 'post'), cv = el('div', 'cover');
+    cv.append(mediaEl(p.media[0], 'feed'));
+    if (p.media.length > 1) cv.append(el('span', 'count', '1 / ' + p.media.length));
+    cv.onclick = () => openPost(p);
+    c.append(cv);
+    if (p.desc) { const d = el('p', 'clamp', p.desc); d.onclick = () => openPost(p); c.append(d); }
+    c.append(buyBtn(p, 'buy')); return c;
+  }));
+  $('#empty').hidden = list.length > 0;
+}
+$('#q').oninput = renderPosts;
+
+function sheet(title, ...nodes) {
+  $('#drawer').hidden = true; $('#title').textContent = title; $('#content').replaceChildren(...nodes); $('#sheet').hidden = false;
+}
+let resumeMusic = false;
+function closeSheet() {
+  $('#sheet').hidden = true; $('#content').replaceChildren();
+  if (resumeMusic) { resumeMusic = false; music.play().catch(() => {}); }
+}
+$('#back').onclick = closeSheet;
+function openPost(p) {
+  const sl = el('div', 'slides'), pos = el('div', 'pos'), nodes = [sl], vids = [];
+  sl.dir = 'ltr';
+  for (const m of p.media) { const e = mediaEl(m, 'detail'); if (e.tagName === 'VIDEO') { e.autoplay = false; vids.push(e); } sl.append(e); }
+  const show = () => {
+    const i = Math.round(Math.abs(sl.scrollLeft) / (sl.clientWidth || 1));
+    pos.textContent = (i + 1) + ' / ' + p.media.length;
+    [...sl.children].forEach((e, k) => { if (e.tagName === 'VIDEO') { if (k === i) e.play().catch(() => { e.muted = true; e.play(); }); else e.pause(); } });
+  };
+  let tm; sl.onscroll = () => { clearTimeout(tm); tm = setTimeout(show, 120); };
+  if (p.media.length > 1) nodes.push(pos);
+  if (p.media.some(m => m.type === 'video' && !m.gif)) {
+    if (!music.paused) { music.pause(); resumeMusic = true; }
+    const v = el('label', 'vol'), r = el('input'); v.innerHTML = icon('play');
+    r.type = 'range'; r.min = 0; r.max = 1; r.step = .05; r.value = 1;
+    r.oninput = () => vids.forEach(x => { x.volume = r.value; x.muted = r.value == 0; });
+    v.append(r); nodes.push(v);
+  }
+  if (p.desc) nodes.push(el('div', 'desc', p.desc));
+  nodes.push(buyBtn(p, 'primary'));
+  sheet('', ...nodes); show();
+}
+function renderStories() {
+  $('#stories').replaceChildren(...site.stories.map(s => {
+    const b = el('button', 'story'); b.append(mediaEl(s, 'feed'));
+    b.onclick = () => { const sl = el('div', 'slides'), e = mediaEl(s, 'detail'); sl.append(e); sheet('Story', sl); };
+    return b;
+  }));
+}
+
+const go = {
+  lang() { sheet(t.lang, ...Object.entries(NAMES).map(([k, n]) => {
+    const b = el('button', 'opt' + (k === lang ? ' on' : ''), n);
+    b.onclick = () => { lang = k; ls.set('lang', k); applyLang(); closeSheet(); }; return b; })); },
+  look() {
+    const g = el('div', 'grid'), cur = ls.get('bg') ?? site.backgrounds[0]?.url;
+    for (const x of [...site.backgrounds, {url:'none'}]) {
+      const b = el('button', x.url === cur ? 'on' : '');
+      b.style.background = x.url === 'none' ? 'linear-gradient(#f8d5f8,#e19fa8)' : `url("${x.url}") center/cover`;
+      b.ariaLabel = x.url === 'none' ? t.none : x.url;
+      b.onclick = () => { ls.set('bg', x.url); setBg(); closeSheet(); }; g.append(b);
+    }
+    sheet(t.look, g);
+  },
+  faq() { sheet(t.faq, ...[1,2,3].map(i => { const d = el('details'); d.append(el('summary', '', t['q'+i]), el('p', '', t['a'+i])); return d; })); },
+  chat() { $('#drawer').hidden = true; $('#chat').hidden = false; loadChat(true); }
+};
+$('#menuBtn').onclick = () => $('#drawer').hidden = false;
+$('#drawer').onclick = e => {
+  if (e.target.id === 'drawer') return e.target.hidden = true;
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  if (go[b.dataset.go]) go[b.dataset.go](); else $('#drawer').hidden = true;
+};
+
+// Musique : un seul bouton (jouer / couper)
+const music = $('#music');
+function musicIcon() { $('#musicBtn').innerHTML = icon(music.paused ? 'mute' : 'play'); }
+music.onplay = music.onpause = musicIcon; musicIcon();
+$('#musicBtn').onclick = () => {
+  if (!site.song) return alert('Aucune musique pour le moment (commande /song dans le bot).');
+  if (music.paused) { music.play(); ls.set('music', 'on'); } else { music.pause(); ls.set('music', 'off'); }
+};
+function startMusic() {
+  if (!site.song || ls.get('music') === 'off') return;
+  music.src = site.song;
+  music.play().catch(() => {
+    const once = e => {
+      removeEventListener('click', once, true);
+      if (!e.target.closest('#musicBtn') && ls.get('music') !== 'off') music.play().catch(() => {});
+    };
+    addEventListener('click', once, true);
+  });
+}
+
+// Communauté
+let session = ls.get('session') || '', timer, last = '', members = [];
+const api = async (path, opt = {}) => {
+  const r = await fetch('api/' + path, { ...opt, headers: { authorization: 'Bearer ' + session, ...opt.headers } });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+};
+function loginText() {
+  const b = $('#loginText'); b.textContent = t.ask + '\n\n';
+  const a = el('a', 'lk', t.open); a.href = 'https://t.me/MrhackertmBot'; a.target = '_blank'; a.rel = 'noopener'; a.style.paddingLeft = '10px'; b.append(a);
+  $('#loginBtn').textContent = $('#code').hidden ? t.get : t.ok;
+}
+const brands = [
+  [/(wa\.me|whatsapp\.com)$/, 'WhatsApp', '#25D366', '<path d="M6 18l.8-2.8a6.3 6.3 0 1 1 2.2 2.1z"/><path d="M9.500 9c0 3 2.500 5.500 5.500 5.500" />'],
+  [/(t\.me|telegram\.(me|org))$/, 'Telegram', '#229ED9', '<path d="M18 6L5.500 11l4.500 1.500L16 8.500l-4.500 5.500 4.800 3.500z"/>'],
+  [/(youtube\.com|youtu\.be)$/, 'YouTube', '#FF0000', '<path d="M9.500 8v8l7-4z" fill="#fff"/>'],
+  [/tiktok\.com$/, 'TikTok', '#000', '<path d="M12.500 5h2.200c.2 1.800 1.3 2.800 3.1 3v2.200c-1.2 0-2.200-.3-3.1-.9v4.300a4.300 4.300 0 1 1-4.300-4.300v2.200a2.100 2.100 0 1 0 2.100 2.100z"/>'],
+  [/instagram\.com$/, 'Instagram', '#E1306C', '<rect x="5.500" y="5.500" width="13" height="13" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M15.800 8.200h.01"/>'],
+  [/(facebook\.com|fb\.me|fb\.watch)$/, 'Facebook', '#1877F2', '<path d="M13.500 20v-7h2.500M10.500 13h3V9.500A2.500 2.500 0 0 1 16 7"/>'],
+  [/(^|\.)(x\.com|twitter\.com)$/, 'X', '#000', '<path d="M6 6h3l9 12h-3zM6 18l5-5.500M18 6l-5 5.500"/>'],
+  [/spotify\.com$/, 'Spotify', '#1DB954', '<path d="M6.500 9c4-1 8-.6 11 1.200M7.500 12.500c3-.7 6-.4 8.500 1M8.500 16c2.200-.5 4.500-.3 6.300.8"/>']
+];
+function richText(box, s) {
+  for (const part of s.split(/(https?:\/\/[^\s]+|@[\p{L}\p{N}_]+)/u)) {
+    if (/^https?:\/\//.test(part)) {
+      let h; try { h = new URL(part).hostname.replace(/^www\./, ''); } catch { box.append(part); continue; }
+      const br = brands.find(b => b[0].test(h)) || [0, h, '#6b7280', '<path d="M10 14l4-4M9 11l-2 2a3 3 0 0 0 4 4l2-2M15 13l2-2a3 3 0 0 0-4-4l-2 2"/>'];
+      const a = el('a', 'lk'); a.href = part; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="12" fill="${br[2]}" stroke="none"/>${br[3]}</svg>`;
+      a.append(el('span', '', br[1])); box.append(a);
+    } else if (part.startsWith('@')) box.append(el('b', 'mention', part));
+    else box.append(part);
+  }
+}
+function face(src, name) {
+  if (src) { const i = el('img', 'pp'); i.src = src; i.alt = ''; return i; }
+  return el('span', 'pp', [...name][0]);
+}
+async function loadChat(force) {
+  clearTimeout(timer);
+  if ($('#chat').hidden) return;
+  try {
+    const d = await api('messages'); members = d.members;
+    $('#login').hidden = !!d.me; $('#composer').hidden = !d.me;
+    const key = d.me + JSON.stringify(d.messages);
+    if (force || key !== last) {
+      last = key;
+      const box = $('#msgs'), down = force || box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+      box.replaceChildren(...d.messages.map(m => {
+        const mine = !m.admin && m.uid === d.me, row = el('div', 'm' + (mine ? ' me' : '')), b = el('div', 'b');
+        const name = m.admin ? site.profile.name : m.user?.name || '?';
+        const w = el('span', 'who', name); b.append(w);
+        if (!mine && m.user?.username) { w.onclick = () => addMention(m.user.username); w.style.cursor = 'pointer'; }
+        if (m.media) {
+          const k = m.media.type, e = el(k === 'image' ? 'img' : k); e.src = m.media.url;
+          if (k !== 'image') { e.controls = !m.media.gif; e.playsInline = true; if (k === 'video') { e.muted = true; e.autoplay = true; e.loop = !!m.media.gif; } }
+          b.append(e);
+        }
+        if (m.text) richText(b, m.text);
+        b.append(el('time', '', new Date(m.at).toLocaleString(lang, {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'})));
+        row.append(face(m.admin ? site.profile.photo : m.user?.photo, name), b); return row;
+      }));
+      if (down) setTimeout(() => box.scrollTop = 1e9, 50);
+    }
+  } catch (e) {
+    $('#msgs').replaceChildren(el('p', 'err', location.protocol === 'file:' ? 'Aperçu : lancez le serveur pour utiliser la communauté.' : e.message));
+    $('#login').hidden = false; $('#composer').hidden = true; last = '';
+  }
+  timer = setTimeout(loadChat, 3000);
+}
+function addMention(u) { const i = $('#text'); i.value += (i.value && !i.value.endsWith(' ') ? ' ' : '') + '@' + u + ' '; i.focus(); $('#mentions').replaceChildren(); }
+$('#text').oninput = e => {
+  const m = /@([\p{L}\p{N}_]*)$/u.exec(e.target.value);
+  $('#mentions').replaceChildren(...(m ? members.filter(u => u.username && u.username.toLowerCase().startsWith(m[1].toLowerCase())).slice(0, 8) : []).map(u => {
+    const b = el('button', '', '@' + u.username); b.type = 'button';
+    b.onclick = () => { e.target.value = e.target.value.slice(0, m.index); addMention(u.username); }; return b;
+  }));
+};
+$('#chatBack').onclick = () => { $('#chat').hidden = true; clearTimeout(timer); };
+$('#loginBtn').onclick = async () => {
+  $('#err').textContent = '';
+  const tid = $('#tid').value.trim();
+  const post = o => ({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(o) });
+  try {
+    if ($('#code').hidden) { await api('code', post({ tid })); $('#code').hidden = false; loginText(); }
+    else {
+      const r = await api('login', post({ tid, code: $('#code').value.trim() }));
+      session = r.session; ls.set('session', session); loadChat(true);
+    }
+  } catch (e) { $('#err').textContent = e.message; }
+};
+async function send(body, type) {
+  if (body.size > 20 << 20) return alert('20 Mo maximum');
+  try { await api('messages', { method: 'POST', headers: { 'content-type': type }, body }); loadChat(true); return true; }
+  catch (e) { alert(e.message); }
+}
+$('#composer').onsubmit = async e => {
+  e.preventDefault(); const v = $('#text').value.trim();
+  if (v && await send(JSON.stringify({ text: v }), 'application/json')) $('#text').value = '';
+};
+$('#file').onchange = e => { const f = e.target.files[0]; if (f) send(f, f.type); e.target.value = ''; };
+let recorder;
+$('#rec').onclick = async () => {
+  if (recorder) return recorder.stop();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), parts = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => parts.push(e.data);
+    recorder.onstop = () => {
+      stream.getTracks().forEach(x => x.stop()); $('#rec').classList.remove('on');
+      const type = (recorder.mimeType || 'audio/webm').split(';')[0]; recorder = null;
+      send(new Blob(parts, { type }), type);
+    };
+    recorder.start(); $('#rec').classList.add('on');
+  } catch { alert('Autorisez le micro (le site doit être en https).'); }
+};
+
+function renderSite() {
+  $('#avatar').src = site.profile.photo; $('#name').textContent = site.profile.name; $('#bio').textContent = site.profile.bio;
+  setBg(); renderStories(); applyLang();
+}
+(async () => {
+  try { site = await api('site'); }
+  catch { site.profile.bio = '💻 Développeur & Informaticien\n🤖 Créateur de Bots & Sites Web\n🎓 Formateur | 🛍️ Vendeur\n🎬 Créateur de contenu\n🚀 Entrepreneur digital & Innovateur\n— TREHZA MENDOZA 🖤'; }
+  renderSite(); startMusic();
+  if (location.protocol !== 'file:') setInterval(async () => {
+    try { const n = await api('site'); if (JSON.stringify(n) !== JSON.stringify(site)) { const s = site.song; site = n; renderSite(); if (s !== n.song) startMusic(); } } catch {}
+  }, 20000);
+})();
+</script>
+</body>
+</html>
